@@ -41,7 +41,6 @@ class Task {
     };
   }
 
-  /// Crea una copia de la tarea con algunos campos modificados
   Task copyWith({
     String? id,
     String? title,

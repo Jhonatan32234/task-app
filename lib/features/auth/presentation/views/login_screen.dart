@@ -33,8 +33,6 @@ class _LoginScreenState extends State<LoginScreen> {
       );
 
       if (success && mounted) {
-        // La navegación se maneja automáticamente en app.dart
-        // porque Consumer<AuthViewModel> detecta el cambio de isAuthenticated
       } else if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
@@ -66,7 +64,6 @@ class _LoginScreenState extends State<LoginScreen> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  // Logo o Icono
                   Icon(
                     Icons.task_alt_rounded,
                     size: 80,
@@ -91,7 +88,6 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                   const SizedBox(height: 48),
 
-                  // Campo de Email
                   TextFormField(
                     controller: _emailController,
                     decoration: const InputDecoration(
@@ -105,7 +101,6 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                   const SizedBox(height: 16),
 
-                  // Campo de Contraseña
                   TextFormField(
                     controller: _passwordController,
                     decoration: InputDecoration(
@@ -130,7 +125,6 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                   const SizedBox(height: 24),
 
-                  // Botón de Login
                   ElevatedButton(
                     onPressed: authViewModel.isLoading ? null : _handleLogin,
                     child: authViewModel.isLoading
@@ -146,7 +140,6 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                   const SizedBox(height: 16),
 
-                  // Botón de Registro
                   OutlinedButton(
                     onPressed: authViewModel.isLoading
                         ? null

@@ -20,7 +20,6 @@ class TasksViewModel extends ChangeNotifier {
   void updateToken(String? token) {
     if (_token != token) {
       _token = token;
-      // Si el token cambia, podemos recargar las tareas
       if (_token != null) {
         fetchTasks();
       }

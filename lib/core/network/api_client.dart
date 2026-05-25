@@ -8,7 +8,6 @@ class ApiClient {
 
   ApiClient({http.Client? client}) : _client = client ?? http.Client();
 
-  /// Configura el token para todas las peticiones futuras
   void setToken(String? token) {
     _token = token;
   }
@@ -63,11 +62,10 @@ class ApiClient {
     }
   }
 
-  // lib/core/network/api_client.dart
   Map<String, String> _buildHeaders({String? token}) {
     final headers = <String, String>{
       'Content-Type': 'application/json; charset=UTF-8',
-      'ngrok-skip-browser-warning': 'true', // 👈 Importante para ngrok
+      'ngrok-skip-browser-warning': 'true', //Importante para ngrok
     };
     if (token != null && token.isNotEmpty) {
       headers['Authorization'] = 'Bearer $token';

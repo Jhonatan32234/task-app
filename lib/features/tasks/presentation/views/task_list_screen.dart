@@ -17,7 +17,6 @@ class TasksListScreen extends StatelessWidget {
     return Scaffold(
       body: CustomScrollView(
         slivers: [
-          // AppBar con diseño mejorado
           SliverAppBar.medium(
             title: Row(
               mainAxisSize: MainAxisSize.min,
@@ -28,7 +27,6 @@ class TasksListScreen extends StatelessWidget {
               ],
             ),
             actions: [
-              // Botón de información del usuario
               if (authViewModel.user != null)
                 Padding(
                   padding: const EdgeInsets.only(right: 8.0),
@@ -49,7 +47,6 @@ class TasksListScreen extends StatelessWidget {
                     ),
                   ),
                 ),
-              // Botón de cerrar sesión
               IconButton(
                 icon: const Icon(Icons.logout),
                 tooltip: 'Cerrar sesión',
@@ -79,7 +76,6 @@ class TasksListScreen extends StatelessWidget {
             ],
           ),
 
-          // Contenido según el estado
           if (viewModel.isLoading)
             const SliverFillRemaining(
               child: Center(
@@ -95,9 +91,8 @@ class TasksListScreen extends StatelessWidget {
                 child: _buildEmptyState(context),
               )
             else
-            // Lista de tareas con animación
               SliverPadding(
-                padding: const EdgeInsets.only(bottom: 80), // Espacio para el FAB
+                padding: const EdgeInsets.only(bottom: 80),
                 sliver: SliverList(
                   delegate: SliverChildBuilderDelegate(
                         (context, index) {
@@ -219,7 +214,6 @@ class _TaskCard extends StatelessWidget {
       child: InkWell(
         borderRadius: BorderRadius.circular(12),
         onTap: () {
-          // Navegar a edición al tocar la tarjeta
           Navigator.of(context).push(
             MaterialPageRoute(
               builder: (_) => TaskFormScreen(task: task),
@@ -230,7 +224,6 @@ class _TaskCard extends StatelessWidget {
           padding: const EdgeInsets.all(16.0),
           child: Row(
             children: [
-              // Indicador de estado
               Container(
                 width: 48,
                 height: 48,
@@ -247,7 +240,6 @@ class _TaskCard extends StatelessWidget {
               ),
               const SizedBox(width: 16),
 
-              // Contenido de la tarea
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -274,7 +266,6 @@ class _TaskCard extends StatelessWidget {
                 ),
               ),
 
-              // Menú de opciones
               PopupMenuButton<String>(
                 onSelected: (value) {
                   switch (value) {

@@ -40,7 +40,7 @@ class _TaskFormScreenState extends State<TaskFormScreen> {
     if (_formKey.currentState!.validate()) {
       final viewModel = context.read<TasksViewModel>();
       final task = Task(
-        id: widget.task?.id ?? '',  // Si es nuevo, el ID se generará en el backend
+        id: widget.task?.id ?? '',
         title: _titleController.text.trim(),
         description: _descriptionController.text.trim(),
         isCompleted: _isCompleted,
@@ -67,7 +67,6 @@ class _TaskFormScreenState extends State<TaskFormScreen> {
       appBar: AppBar(
         title: Text(isEditing ? 'Editar Tarea' : 'Nueva Tarea'),
         actions: [
-          // Botón de guardar en la AppBar
           TextButton.icon(
             onPressed: viewModel.isLoading ? null : _handleSubmit,
             icon: viewModel.isLoading
@@ -88,7 +87,6 @@ class _TaskFormScreenState extends State<TaskFormScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              // Campo de título
               TextFormField(
                 controller: _titleController,
                 decoration: const InputDecoration(
@@ -103,7 +101,6 @@ class _TaskFormScreenState extends State<TaskFormScreen> {
               ),
               const SizedBox(height: 20),
 
-              // Campo de descripción
               TextFormField(
                 controller: _descriptionController,
                 decoration: const InputDecoration(
@@ -117,7 +114,6 @@ class _TaskFormScreenState extends State<TaskFormScreen> {
                 validator: Validators.description,
               ),
 
-              // Solo mostrar el switch de completado en edición
               if (isEditing) ...[
                 const SizedBox(height: 24),
                 Card(
@@ -149,7 +145,6 @@ class _TaskFormScreenState extends State<TaskFormScreen> {
 
               const SizedBox(height: 32),
 
-              // Botón principal de guardar
               ElevatedButton.icon(
                 onPressed: viewModel.isLoading ? null : _handleSubmit,
                 icon: viewModel.isLoading
@@ -165,7 +160,6 @@ class _TaskFormScreenState extends State<TaskFormScreen> {
                 label: Text(isEditing ? 'Actualizar Tarea' : 'Crear Tarea'),
               ),
 
-              // Botón de cancelar
               if (isEditing) ...[
                 const SizedBox(height: 12),
                 OutlinedButton.icon(

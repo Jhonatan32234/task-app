@@ -2,7 +2,6 @@ import '../../domain/entities/task.dart';
 import '../../domain/repositories/tasks_repository.dart';
 import '../datasources/tasks_remote_datasource.dart';
 
-/// Implementación concreta del repositorio de tareas
 class TasksRepositoryImpl implements TasksRepository {
   final TasksRemoteDataSource remoteDataSource;
 
